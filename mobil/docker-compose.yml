@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mobil_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: mobil123
+      MYSQL_DATABASE: mobil_dev
+      MYSQL_USER: mobil_user
+      MYSQL_PASSWORD: mobil123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pmobil123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:
+

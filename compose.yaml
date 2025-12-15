@@ -1,0 +1,7 @@
+﻿services:
+  mobil:
+    image: mobil
+    build:
+      context: .
+      dockerfile: mobil/Dockerfile
+
